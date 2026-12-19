@@ -20,7 +20,7 @@ jobs:
           key: xsdk-toolchain-v1
       - name: Build toolchain
         if: steps.tc-cache.outputs.cache-hit != 'true'
-        run: cd "$HOME/xsdk" && PREFIX=$HOME/xsdk-gcc WORK=$HOME/xsdk-gcc-work JOBS=$(nproc) tools/toolchain/build.sh
+        run: cd "$HOME/xsdk" && PREFIX=$HOME/xsdk-gcc WORK=$HOME/xsdk-gcc-work JOBS=$(nproc) bash tools/toolchain/build.sh
       - name: Build xsdk
         run: cd "$HOME/xsdk" && make -j$(nproc)
       - name: Build CJ GAMES app
